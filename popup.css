@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Instrument Serif', serif;
+  background: #ffffff;
+  color: #000000;
+  width: 380px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.container {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #000000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-icon {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #000000;
+  transition: transform 200ms ease;
+  border-radius: 8px;
+}
+
+.icon-btn:hover {
+  transform: rotate(90deg);
+  background: #f3f4f6;
+}
+
+.active-banner {
+  background: #000000;
+  color: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  animation: slideIn 300ms ease-out;
+}
+
+.burn-rate-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.burn-label {
+  font-size: 14px;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.burn-amount {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: 'Instrument Serif', serif;
+  letter-spacing: -0.02em;
+}
+
+.live-timer {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin: 12px 0;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-stop {
+  width: 100%;
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-family: 'Instrument Serif', serif;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-stop:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.template-form {
+  background: #ffffff;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  font-family: 'Instrument Serif', serif;
+  font-size: 14px;
+  transition: all 150ms ease;
+  background: #ffffff;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4b5563;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+}
+
+.attendees-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.attendee-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 70px;
+  gap: 8px;
+}
+
+.attendee-row input {
+  font-size: 13px;
+  padding: 8px;
+}
+
+.btn-secondary {
+  width: 100%;
+  background: transparent;
+  color: #000000;
+  border: 2px solid #000000;
+  padding: 10px;
+  font-family: 'Instrument Serif', serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 150ms ease;
+}
+
+.btn-secondary:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.btn-primary {
+  width: 100%;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-family: 'Instrument Serif', serif;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-primary:hover {
+  background: #374151;
+  transform: translateY(-1px);
+}
+
+.section-divider {
+  padding-top: 8px;
+}
+
+.section-divider h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.meeting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meeting-card {
+  background: #ffffff;
+  border-bottom: 2px solid #000000;
+  padding: 16px;
+  border-radius: 8px;
+  transition: all 200ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.meeting-card:hover {
+  background: #f9fafb;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.meeting-card.active {
+  border-left: 4px solid #000000;
+  background: #f3f4f6;
+}
+
+.meeting-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.meeting-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.meeting-meta {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+.attendee-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.tag {
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  border: 1px solid #e5e7eb;
+  font-weight: 400;
+}
+
+.meeting-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-start {
+  flex: 1;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  font-family: 'Instrument Serif', serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-start:hover {
+  background: #374151;
+  transform: translateY(-1px);
+}
+
+.btn-start.pulsing {
+  animation: pulse 2s ease-in-out infinite;
+  background: #1f2937;
+}
+
+.btn-delete {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 600;
+  transition: all 150ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+  display: none;
+}
+
+.empty-state.visible {
+  display: block;
+  animation: fadeIn 300ms ease;
+}
+
+.empty-icon {
+  margin-bottom: 16px;
+  opacity: 0.4;
+}
+
+.empty-state h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.toast {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000000;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 1;
+  transition: opacity 300ms ease;
+  z-index: 1000;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.hidden {
+  opacity: 0;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-20px); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.98); }
+}
+
+.fading-out {
+  animation: fadeOut 300ms ease forwards;
+}
+
+.editorial h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.editorial .dropcap::first-letter {
+  initial-letter: 3;
+  font-weight: 700;
+  margin-right: 0.1em;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
